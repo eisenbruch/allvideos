@@ -438,6 +438,12 @@ class plgContentJw_allvideos extends JPlugin
                     }
 
                     if ($plg_tag == "youtube") {
+                        // Reset per iteration. The /shorts/ branch and the plain
+                        // youtube.com (no query string) branch below never assign
+                        // $ytQuery, so without this it can retain a stale array
+                        // value (set by explode() further down) from a previous
+                        // {youtube} tag, making strpos($ytQuery, ...) fatal on PHP 8.
+                        $ytQuery = '';
                         // Check the presence of fully pasted URLs
                         if (strpos($tagsource, 'youtube.com') !== false) {
                             if (strpos($tagsource, 'youtube.com/shorts/') !== false) {
